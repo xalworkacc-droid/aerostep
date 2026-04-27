@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStep | Order Successful</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .success-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--primary);
+        }
+        
+        .success-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .success-msg {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader" style="border-bottom: 1px solid var(--neutral-gray);">
+        <div class="container nav-container" style="justify-content: center;">
+            <a href="index.html" class="logo">AeroStep</a>
+        </div>
+    </header>
+
+    <main class="success-container">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h1 class="success-title">Order Confirmed</h1>
+        <p class="success-msg">Thank you for your purchase! Your order is being processed. You will receive an email confirmation shortly with your order details and tracking information.</p>
+        <a href="index.html" class="btn btn-primary" onclick="localStorage.removeItem('cart')">Continue Shopping</a>
+    </main>
+
+    <script>
+        // Clear cart on successful checkout
+        localStorage.removeItem('cart');
+    </script>
+</body>
+</html>

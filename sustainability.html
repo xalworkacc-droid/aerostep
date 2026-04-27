@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStep | Sustainability</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">AeroStep</a>
+            <nav class="nav-center">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="index.html#collections" class="nav-link">Collections</a>
+            </nav>
+            <div class="nav-right">
+                <button id="cartOpenBtn" class="icon-btn" aria-label="Open Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+        <main>
+        <section class="hero-page">
+            <img src="assets/hero_cinematic_1.png" alt="Sustainability" class="hero-page-bg">
+            <div class="hero-page-overlay"></div>
+            <div class="hero-page-content">
+                <h1>Sustainability</h1>
+            </div>
+        </section>
+        <section class="page-content">
+            <h2>Respecting The Earth</h2><p>Our commitment to the environment is as strong as our commitment to design. We believe that true minimalist luxury means taking only what we need.</p><p>By utilizing recycled ocean plastics, organic cotton, and zero-waste manufacturing processes, we are striving for a carbon-negative footprint by 2030.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">AeroStep</a>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Progressive footwear for a better planet.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">All Footwear</a></li>
+                        <li><a href="products.html?sort=best-sellers">Best Sellers</a></li>
+                        <li><a href="index.html#productGrid">New Arrivals</a></li>
+                        <li><a href="products.html?category=Accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="materials.html">Materials</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping & Returns</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2026 AeroStep Outdoors. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Slide-over Panel -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart (<span class="cart-count">0</span>)</h2>
+            <button id="cartCloseBtn" class="close-cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartTotal">.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary cart-checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

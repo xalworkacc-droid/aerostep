@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStep | The Weekend Boot</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .pdp-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            padding: 4rem 2rem;
+        }
+        
+        .pdp-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .pdp-main-img {
+            background-color: var(--neutral-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+        .pdp-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .pdp-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        .pdp-thumb {
+            aspect-ratio: 1;
+            background-color: var(--neutral-gray);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .pdp-thumb.active {
+            border-color: var(--primary);
+        }
+        
+        .pdp-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pdp-vendor {
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .pdp-title {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        
+        .pdp-price {
+            font-size: 1.5rem;
+            color: var(--tertiary);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .pdp-options-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .size-btn {
+            border: 1px solid var(--neutral-gray);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0;
+            text-align: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .size-btn:hover {
+            border-color: var(--primary);
+        }
+        .size-btn.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .add-to-cart-container {
+            margin-bottom: 3rem;
+        }
+        .add-to-cart-container .btn {
+            width: 100%;
+            padding: 1.25rem;
+        }
+        
+        .accordion {
+            border-top: 1px solid var(--neutral-gray);
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--neutral-gray);
+        }
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem 0;
+            font-weight: 700;
+            font-size: 1.125rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion-content {
+            padding-bottom: 1.5rem;
+            display: none;
+            color: var(--text-muted);
+        }
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+        
+        @media (max-width: 900px) {
+            .pdp-container { grid-template-columns: 1fr; gap: 2rem; }
+            .pdp-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Free Shipping and exchanges in the USA. <a href="#">Shop Now</a>
+    </div>
+
+    <!-- Header & Nav -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">AeroStep</a>
+            <nav class="nav-center">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="index.html#collections" class="nav-link">Collections</a>
+                <a href="index.html#values" class="nav-link">Our Values</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search">
+                </div>
+                <button class="icon-btn" aria-label="User Account">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button id="cartOpenBtn" class="icon-btn" aria-label="Open Cart">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pdp-container">
+        <div class="pdp-gallery">
+            <div class="pdp-main-img">
+                <img src="assets/shoe1.png" alt="The Weekend Boot" id="mainPdpImg">
+            </div>
+            <div class="pdp-thumbnails">
+                <div class="pdp-thumb active" onclick="document.getElementById('mainPdpImg').src='assets/shoe1.png'">
+                    <img src="assets/shoe1.png" alt="Thumbnail 1" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm);">
+                </div>
+                <div class="pdp-thumb" onclick="document.getElementById('mainPdpImg').src='assets/shoe2.png'">
+                    <img src="assets/shoe2.png" alt="Thumbnail 2" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm);">
+                </div>
+                <div class="pdp-thumb" onclick="document.getElementById('mainPdpImg').src='assets/shoe3.png'">
+                    <img src="assets/shoe3.png" alt="Thumbnail 3" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm);">
+                </div>
+                <div class="pdp-thumb" onclick="document.getElementById('mainPdpImg').src='assets/shoe1.png'">
+                    <img src="assets/shoe1.png" alt="Thumbnail 4" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm);">
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdp-info">
+            <span class="pdp-vendor">AeroStep</span>
+            <h1 class="pdp-title">The Weekend Boot</h1>
+            <div class="pdp-price">$185.00</div>
+            
+            <span class="pdp-options-title">Select Size (EU)</span>
+            <div class="size-grid">
+                <button class="size-btn">36</button>
+                <button class="size-btn">37</button>
+                <button class="size-btn selected">38</button>
+                <button class="size-btn">39</button>
+                <button class="size-btn">40</button>
+                <button class="size-btn">41</button>
+                <button class="size-btn">42</button>
+                <button class="size-btn">43</button>
+            </div>
+            
+            <div class="add-to-cart-container">
+                <button class="btn btn-primary" onclick="addToCartFromPDP(1)">Add to Cart - $185.00</button>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+                        Description
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        Water-resistant, incredibly comfortable, and sustainably made. The Weekend Boot is designed to take you from city streets to light trails without missing a beat. Made with recycled ocean plastics and natural rubber.
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+                        Materials & Sustainability
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        - Upper: 100% Recycled PET plastic<br>
+                        - Lining: Organic Cotton<br>
+                        - Outsole: 40% Natural Rubber, 60% Synthetic<br>
+                        - 100% Vegan materials
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="this.parentElement.classList.toggle('active')">
+                        Shipping & Returns
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        Free shipping and exchanges within the USA. Orders typically ship within 1-2 business days. Returns accepted within 30 days of purchase in unworn condition.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">AeroStep</a>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Progressive footwear for a better planet.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">All Footwear</a></li>
+                        <li><a href="products.html?sort=best-sellers">Best Sellers</a></li>
+                        <li><a href="index.html#productGrid">New Arrivals</a></li>
+                        <li><a href="products.html?category=Accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="materials.html">Materials</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping & Returns</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>
+                    &copy; 2026 AeroStep Outdoors. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Slide-over Panel -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart (<span class="cart-count">0</span>)</h2>
+            <button id="cartCloseBtn" class="close-cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary cart-checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStep | Premium Environmentally Progressive Footwear</title>
+    <meta name="description" content="Discover our collection of premium, modern casual shoes designed for everyday comfort and a progressive environment.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Free Shipping and exchanges in the USA. <a href="#">Shop Now</a>
+    </div>
+
+    <!-- Header & Nav -->
+    <header id="mainHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">AeroStep</a>
+            
+            <nav class="nav-center">
+                <a href="products.html" class="nav-link">Shop All</a>
+                <a href="#collections" class="nav-link">Collections</a>
+                <a href="#values" class="nav-link">Our Values</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="search-container">
+                    <!-- Search Icon (Placeholder SVG) -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search">
+                </div>
+                <button class="icon-btn" aria-label="User Account">
+                    <!-- User Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button id="cartOpenBtn" class="icon-btn" aria-label="Open Cart">
+                    <!-- Cart Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Looping background slider -->
+            <div id="heroSlider" class="hero-bg" style="position: absolute; inset: 0; z-index: 1;">
+                <div class="hero-slide active" style="background-image: url('assets/hero_cinematic_1.png');"></div>
+                <div class="hero-slide" style="background-image: url('assets/hero_cinematic_2.png');"></div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container relative" style="z-index: 3;">
+                <div class="hero-content">
+                    <h1>Environmentally Progressive Footwear</h1>
+                    <p>Designed for the everyday journey. Unmatched comfort, sustainable materials, and modern aesthetics.</p>
+                    <div class="hero-actions">
+                        <a href="products.html" class="btn btn-primary">Shop Men</a>
+                        <a href="products.html" class="btn btn-outlined">Shop Women</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop by Category (Collections) -->
+        <section id="collections" class="section-padding container">
+            <div class="section-header">
+                <h2>Shop Collections</h2>
+            </div>
+            <div class="collection-grid">
+                <a href="products.html" class="collection-card">
+                    <img src="assets/shoe1.png" class="collection-img" alt="Weekend Boots">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Weekend Boots</h3>
+                        <span class="btn btn-inverted">Shop Now</span>
+                    </div>
+                </a>
+                <a href="products.html" class="collection-card">
+                    <img src="assets/shoe2.png" class="collection-img" alt="Rain Boots">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Rain Boots</h3>
+                        <span class="btn btn-inverted">Shop Now</span>
+                    </div>
+                </a>
+                <a href="products.html" class="collection-card">
+                    <img src="assets/shoe3.png" class="collection-img" alt="Everyday Sneakers">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Everyday Sneakers</h3>
+                        <span class="btn btn-inverted">Shop Now</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section id="values" class="values-section section-padding">
+            <div class="container values-grid">
+                <img src="assets/hero_cinematic_1.png" class="values-img" alt="Connecting with nature" style="aspect-ratio: 1; border-radius: var(--radius-lg); object-fit: cover;">
+                <div class="values-content">
+                    <h2>#BeOutside</h2>
+                    <p>At AeroStep, we believe that if we are all more connected to and respectful of nature, we would be happier and healthier. So, we are committed to making environmentally progressive footwear that helps you connect with the world around you.</p>
+                    <a href="#" class="btn btn-secondary">Learn About Our Materials</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section-padding container">
+            <div class="section-header">
+                <h2>New Arrivals</h2>
+            </div>
+            <div class="product-grid" id="productGrid">
+                <!-- Products injected by JS -->
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="products.html" class="btn btn-outlined">View All Styles</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">AeroStep</a>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Progressive footwear for a better planet.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">All Footwear</a></li>
+                        <li><a href="products.html?sort=best-sellers">Best Sellers</a></li>
+                        <li><a href="index.html#productGrid">New Arrivals</a></li>
+                        <li><a href="products.html?category=Accessories">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="story.html">Our Story</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="materials.html">Materials</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping & Returns</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="size-guide.html">Size Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>
+                    <select class="currency-selector">
+                        <option value="USD">USD $ | United States</option>
+                        <option value="CAD">CAD $ | Canada</option>
+                        <option value="EUR">EUR € | European Union</option>
+                        <option value="GBP">GBP £ | United Kingdom</option>
+                    </select>
+                </div>
+                <div>
+                    &copy; 2026 AeroStep Outdoors. All rights reserved.
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Slide-over Panel -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <div id="cartDrawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart (<span class="cart-count">0</span>)</h2>
+            <button id="cartCloseBtn" class="close-cart">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-body">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; text-align: center;">Taxes and shipping calculated at checkout</p>
+            <a href="checkout.html" class="btn btn-primary cart-checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

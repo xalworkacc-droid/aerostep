@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroStep | Checkout</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .checkout-header {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 3rem;
+        }
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--neutral-gray);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            background-color: var(--neutral-light);
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+        }
+        
+        .checkout-summary {
+            background-color: var(--neutral-light);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            border-top: 1px solid var(--neutral-gray);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 900px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            .checkout-summary { position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader" style="border-bottom: 1px solid var(--neutral-gray);">
+        <div class="container nav-container" style="justify-content: center;">
+            <a href="index.html" class="logo">AeroStep Checkout</a>
+        </div>
+    </header>
+
+    <main class="checkout-layout">
+        <div class="checkout-form-container">
+            <h1 class="checkout-header">Checkout</h1>
+            
+            <form action="success.html">
+                <div class="form-section">
+                    <h2>Contact Information</h2>
+                    <input type="email" class="form-control" placeholder="Email or mobile phone number" required>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Shipping Address</h2>
+                    <div class="form-row">
+                        <input type="text" class="form-control" placeholder="First name" required>
+                        <input type="text" class="form-control" placeholder="Last name" required>
+                    </div>
+                    <input type="text" class="form-control" placeholder="Address" style="margin-bottom: 1rem;" required>
+                    <input type="text" class="form-control" placeholder="Apartment, suite, etc. (optional)" style="margin-bottom: 1rem;">
+                    <div class="form-row">
+                        <input type="text" class="form-control" placeholder="City" required>
+                        <select class="form-control" required>
+                            <option value="">State / Province</option>
+                            <option value="CA">California</option>
+                            <option value="NY">New York</option>
+                        </select>
+                    </div>
+                    <input type="text" class="form-control" placeholder="ZIP code" required>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Payment</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">All transactions are secure and encrypted.</p>
+                    <input type="text" class="form-control" placeholder="Card number" style="margin-bottom: 1rem;" required>
+                    <div class="form-row">
+                        <input type="text" class="form-control" placeholder="Expiration date (MM / YY)" required>
+                        <input type="text" class="form-control" placeholder="Security code" required>
+                    </div>
+                    <input type="text" class="form-control" placeholder="Name on card" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.25rem;">Pay Now</button>
+            </form>
+        </div>
+        
+        <div class="checkout-summary">
+            <h2 style="margin-bottom: 1.5rem;">Order Summary</h2>
+            <div id="checkoutItems"></div>
+            
+            <div class="summary-item" style="margin-top: 2rem;">
+                <span>Subtotal</span>
+                <span id="checkoutSubtotal">$0.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <div class="summary-item summary-total">
+                <span>Total</span>
+                <span id="checkoutTotal">$0.00</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
